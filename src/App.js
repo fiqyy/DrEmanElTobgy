@@ -20,15 +20,17 @@ import TEDTALKS_IMG from './assets/pics/tedtalks.jpeg';
 import TV_IMG from './assets/pics/tv.jpeg';
 import SEATS_IMG from './assets/pics/seats.jpeg';
 
-const HERO_IMAGE_PATH = require('./assets/pics/logo1.jpeg');
-const DOVERSESSION = require('./assets/pics/doverspeaker.jpeg');
-const LIVESSESION = require('./assets/pics/live session.jpeg');
-const DREMANSPEAKING = require('./assets/pics/liveworkshop.jpeg');
 //const DR_EMAN_PROFILE = require('./assets/pics/prof pic.jpeg');
 //const INTROTOMETAHEALTH = require('./assets/vids/vid1.mp4');
 //const RELATIONSHIPMASTERY = "https://player.cloudinary.com/embed/?cloud_name=le4531f6&public_id=vid2";
 //const LIVEQandA = require('./assets/vids/vid3.mp4');
+
+const HERO_IMAGE_PATH = require('./assets/pics/logo1.jpeg');
+const DOVERSESSION = require('./assets/pics/doverspeaker.jpeg');
+const LIVESSESION = require('./assets/pics/live session.jpeg');
+const DREMANSPEAKING = require('./assets/pics/liveworkshop.jpeg');
 const LOGO = require('./assets/pics/logo.png');
+
 const WHATSAPP_NUMBER = '201002227876'; // Mobile Number that receives WhatsApp Messages
 const EMAIL_ADDRESS = 'emandtobgy@gmail.com';
 
@@ -380,7 +382,7 @@ function App() {
           </div>
 
           <span className="nav-brand-title">
-            Eman El Tobgy <span className="gradient-text">MetaHealth</span>
+            Eman El Tobgy
           </span>
         </a>
 
@@ -851,7 +853,7 @@ function App() {
               <div style={{ background: '#fce7f3', width: '60px', height: '60px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.2rem' }}>
                 <Heart color="#df2626ff" size={32} />
               </div>
-              <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.8rem', color: '#0f172a' }}>Relationship Awareness & Personal Growth
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.8rem', color: '#0f172a' }}>Relationship Building & Personal Growth
               </h3>
               <p style={{ color: '#475569', fontSize: '0.95rem' }}>
                 Helping individuals understand their emotions, improve communication, and build healthier relationships with family, children, and others.              </p>
@@ -864,7 +866,7 @@ function App() {
 
               <h3 style={{ fontSize: '1.3rem', fontWeight: 700, marginBottom: '0.8rem', color: '#0f172a' }}>Personal Transformation</h3>
               <p style={{ color: '#475569', fontSize: '0.95rem' }}>
-                Guided 1-on-1 coaching for emotional resilience, confidence, and self-realization.
+                Guided 1-on-1 coaching for emotional resilience, confidence, and self-empowerment.
               </p>
             </div>
           </div>
