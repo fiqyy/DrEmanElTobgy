@@ -20,11 +20,6 @@ import TEDTALKS_IMG from './assets/pics/tedtalks.jpeg';
 import TV_IMG from './assets/pics/tv.jpeg';
 import SEATS_IMG from './assets/pics/seats.jpeg';
 
-//const DR_EMAN_PROFILE = require('./assets/pics/prof pic.jpeg');
-//const INTROTOMETAHEALTH = require('./assets/vids/vid1.mp4');
-//const RELATIONSHIPMASTERY = "https://player.cloudinary.com/embed/?cloud_name=le4531f6&public_id=vid2";
-//const LIVEQandA = require('./assets/vids/vid3.mp4');
-
 const HERO_IMAGE_PATH = require('./assets/pics/logo1.jpeg');
 const DOVERSESSION = require('./assets/pics/doverspeaker.jpeg');
 const LIVESSESION = require('./assets/pics/live session.jpeg');
