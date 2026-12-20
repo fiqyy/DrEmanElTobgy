@@ -302,6 +302,14 @@ button[type="submit"]:hover,
   animation: float 5s ease-in-out infinite;
 }
 
+/* Keep the page exactly screen-wide: the glow orbs below reach past the
+   right edge, which let phones scroll the page sideways. clip does not
+   create a scroll box; hidden is the fallback for older browsers. */
+.app-root {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 /* Soft Decorative Ambient Background Glows */
 .glow-orb {
   position: absolute;
