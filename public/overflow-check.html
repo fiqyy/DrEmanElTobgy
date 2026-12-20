@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>overflow check</title>
+<style>body{font:13px monospace;margin:8px}iframe{border:1px solid #999;display:block;margin:4px 0}</style></head>
+<body><pre id="out">running...</pre><div id="frames"></div>
+<script>
+const widths=[360,375,390,414];const out=document.getElementById('out');const res={};
+function desc(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+(el.className&&typeof el.className==='string'?'.'+el.className.trim().split(/\s+/).join('.'):'')+' "'+(el.textContent||'').trim().slice(0,30)+'"';}
+function check(w,f){const d=f.contentDocument,win=f.contentWindow;const root=d.documentElement;
+ const lines=[`W=${w} html.scrollWidth=${root.scrollWidth} body.scrollWidth=${d.body.scrollWidth}`];
+ const all=d.body.querySelectorAll('*');const esc=[],cut=[];
+ all.forEach(el=>{const r=el.getBoundingClientRect();if(r.width===0&&r.height===0)return;
+  if(r.right<=w+0.5&&r.left>=-0.5)return;
+  let a=el.parentElement,clipper=null;while(a&&a!==d.body){const cs=win.getComputedStyle(a);if(cs.overflowX!=='visible'){clipper=a;break;}a=a.parentElement;}
+  const item=`${desc(el)} L=${r.left.toFixed(0)} R=${r.right.toFixed(0)} W=${r.width.toFixed(0)}`;
+  if(clipper){const cr=clipper.getBoundingClientRect();if(cr.right<=w+0.5&&cr.left>=-0.5){
+    // content cut off inside a clipping box: only report if the element itself is content (has text or img)
+    if(el.children.length===0||el.tagName==='IMG')cut.push(item+' clippedBy '+desc(clipper).slice(0,40));return;}}
+  esc.push(item);});
+ lines.push('ESCAPING ('+esc.length+'):',...esc.slice(0,25),'CUT OFF ('+cut.length+'):',...cut.slice(0,25));res[w]=lines.join('\n');
+ out.textContent=widths.map(x=>res[x]||`W=${x} pending`).join('\n\n');}
+widths.forEach(w=>{const f=document.createElement('iframe');f.width=w;f.height=700;f.src='/?w='+w;
+ f.onload=()=>{const win=f.contentWindow;win.scrollTo(0,0);let y=0;const step=()=>{y+=600;win.scrollTo(0,y);if(y<f.contentDocument.body.scrollHeight)setTimeout(step,150);else setTimeout(()=>{win.scrollTo(0,0);setTimeout(()=>check(w,f),800)},500)};setTimeout(step,1500)};
+ document.getElementById('frames').appendChild(f);});
+</script></body></html>
