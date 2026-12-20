@@ -11,6 +11,8 @@
     "directory": "./build",
     "binding": "ASSETS",
     "run_worker_first": ["/**/*.map"],
+    // Serve /index.html as itself (200), as Vercel does, instead of redirecting it to /.
+    "html_handling": "none",
     // Serve index.html for unknown paths, as Vercel does for this site today.
     "not_found_handling": "single-page-application"
   }
