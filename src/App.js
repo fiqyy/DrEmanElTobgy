@@ -309,7 +309,7 @@ function App() {
   };
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f0f9ff', color: '#0f172a' }}>
+    <div className="app-root" style={{ position: 'relative', minHeight: '100vh', backgroundColor: '#f0f9ff', color: '#0f172a' }}>
       {/* Background Soft Glow Orbs */}
       <div className="glow-orb glow-orb-purple"></div>
       <div className="glow-orb glow-orb-pink"></div>
