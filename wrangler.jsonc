@@ -1,12 +1,18 @@
 // Cloudflare Workers static-assets config for emaneltobgy.com.
 // The site is a Create React App build: Cloudflare runs `npm run build`,
-// then serves the ./build folder. No server code runs, so there is no CPU cost.
+// then serves the ./build folder. Only source map requests run code (cloudflare/worker.js).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dr-eman-el-tobgy",
   "compatibility_date": "2026-12-01",
+  // Small Worker that refuses source maps, as Vercel does. It runs only for *.map paths.
+  "main": "./cloudflare/worker.js",
   "assets": {
     "directory": "./build",
+    "binding": "ASSETS",
+    "run_worker_first": ["/**/*.map"],
+    // Serve /index.html as itself (200), as Vercel does, instead of redirecting it to /.
+    "html_handling": "none",
     // Serve index.html for unknown paths, as Vercel does for this site today.
     "not_found_handling": "single-page-application"
   }
