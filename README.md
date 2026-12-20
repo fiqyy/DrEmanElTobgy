@@ -4,6 +4,7 @@ This repository contains the source code for the professional portfolio website 
 
 ## Features
 
+
 *   **Responsive Single-Page Design:** A modern, fluid layout optimized for all screen sizes, from mobile phones to desktops.
 *   **Interactive Sections:** Smooth-scrolling navigation to dedicated sections:
     *   **Home:** An animated hero section with key value propositions and social proof.
