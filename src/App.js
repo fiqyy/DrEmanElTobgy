@@ -107,7 +107,8 @@ const VideoPlayerWithSnippet = ({ src, altTitle, playColor = '#7c1ee7ff' }) => {
     tempVideo.crossOrigin = 'anonymous';
     tempVideo.muted = true;
     tempVideo.playsInline = true;
-    tempVideo.preload = 'auto';
+    // Fetch only what the 1-second preview frame needs, not the whole video.
+    tempVideo.preload = 'metadata';
 
     const handleLoadedData = () => {
       try {
@@ -135,11 +136,11 @@ const VideoPlayerWithSnippet = ({ src, altTitle, playColor = '#7c1ee7ff' }) => {
       }
     };
 
-    tempVideo.addEventListener('loadeddata', handleLoadedData);
+    tempVideo.addEventListener('loadedmetadata', handleLoadedData);
     tempVideo.addEventListener('seeked', handleSeeked);
 
     return () => {
-      tempVideo.removeEventListener('loadeddata', handleLoadedData);
+      tempVideo.removeEventListener('loadedmetadata', handleLoadedData);
       tempVideo.removeEventListener('seeked', handleSeeked);
       tempVideo.src = '';
     };
@@ -163,7 +164,7 @@ const VideoPlayerWithSnippet = ({ src, altTitle, playColor = '#7c1ee7ff' }) => {
             controls
             controlsList="nodownload"
             onContextMenu={(e) => e.preventDefault()}
-            preload="auto"
+            preload="none"
             playsInline
             poster={poster || undefined}
             onPlay={() => setIsPlaying(true)}
