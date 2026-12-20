@@ -298,7 +298,7 @@ function App() {
       textMessage.replace(/%0A/g, '\n')
     )}`;
 
-    window.open(whatsappUrl, '_blank');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
     setFormSubmitted(true);
     setTimeout(() => {
