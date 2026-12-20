@@ -586,6 +586,8 @@ function App() {
                 >
                   <img
                     src={DR_EMAN_PROFILE}
+                    loading="lazy"
+                    decoding="async"
                     alt="Dr. Eman El Tobgy"
                     style={{
                       width: '100%',
@@ -641,6 +643,8 @@ function App() {
               >
                 <img
                   src={DREMANSPEAKING}
+                  loading="lazy"
+                  decoding="async"
                   alt="Dr. Eman Speaking"
                   style={{
                     width: '100%',
@@ -687,6 +691,8 @@ function App() {
               >
                 <img
                   src={DOVERSESSION}
+                  loading="lazy"
+                  decoding="async"
                   alt="Training Workshop"
                   style={{
                     width: '100%',
@@ -805,22 +811,22 @@ function App() {
 
           <div className="gallery-grid">
             <div className="gallery-item">
-              <img src={TEDTALKS_IMG} alt="TEDx Speaker" />
+              <img src={TEDTALKS_IMG} alt="TEDx Speaker" loading="lazy" decoding="async" />
               <div className="gallery-overlay">TEDx Speaker</div>
             </div>
 
             <div className="gallery-item">
-              <img src={TV_IMG} alt="TV Appearance" />
+              <img src={TV_IMG} alt="TV Appearance" loading="lazy" decoding="async" />
               <div className="gallery-overlay">TV Appearances</div>
             </div>
 
             <div className="gallery-item">
-              <img src={LIVESSESION} alt="Live Workshop" />
+              <img src={LIVESSESION} alt="Live Workshop" loading="lazy" decoding="async" />
               <div className="gallery-overlay">Live Workshops</div>
             </div>
 
             <div className="gallery-item">
-              <img src={SEATS_IMG} alt="Training Events" />
+              <img src={SEATS_IMG} alt="Training Events" loading="lazy" decoding="async" />
               <div className="gallery-overlay">Training Events</div>
             </div>
           </div>
