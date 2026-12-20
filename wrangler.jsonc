@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets config for emaneltobgy.com.
+// The site is a Create React App build: Cloudflare runs `npm run build`,
+// then serves the ./build folder. No server code runs, so there is no CPU cost.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dr-eman-el-tobgy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build",
+    // Serve index.html for unknown paths, as Vercel does for this site today.
+    "not_found_handling": "single-page-application"
+  }
+}
